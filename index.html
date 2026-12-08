@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAGISTRAL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>MAGISTRAL</h1>
+  <p>Tu puerta a las herramientas contables</p>
+  <div id="timer">60:00</div>
+</header>
+
+<main id="login">
+  <h2>Ingresa tu código de invitación</h2>
+  <input id="codigo" placeholder="MAG-XXXX">
+  <button onclick="entrar()">Entrar</button>
+  <p>Este código vence en 1 hora y es de un solo uso.</p>
+  <p id="error"></p>
+</main>
+
+<main id="home" style="display:none">
+  <input id="buscador" placeholder="Buscar app... nómina" oninput="buscar()">
+  <div class="card">
+    <h3>Nómina Clara - Para Contabilidad</h3>
+    <p>Organiza datos regados, liquida nómina, genera Excel, TXT y PDF.</p>
+    <p>Plan desde $12.600 COP</p>
+    <input id="codigoApp" placeholder="Código de la app NC-XXXX">
+    <button onclick="descargar()">Descargar APK</button>
+    <p id="msgDescarga"></p>
+  </div>
+  <p>Soporte: soporte@nominaclara.com</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+name: Compilar MAGISTRAL
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subir a Cloudflare Pages
+        run: echo "GitHub compila y Cloudflare publica"
