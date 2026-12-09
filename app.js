@@ -1,7 +1,20 @@
+const SUPABASE_URL = "https://bgistirnospxvtpdzmwa.supabase.co";
+const SUPABASE_KEY = "sb_publishable_L6D_oHoEu0aK-aSOOwYn6g_YlrzNgoE";
+
 let tiempo = 3600;
-function entrar(){
+
+async function validarCodigo(codigo, tipo){
+  let res = await fetch(SUPABASE_URL + "/rest/v1/codigos?codigo=eq." + codigo + "&tipo=eq." + tipo + "&usado=eq.false", {
+    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }
+  });
+  let datos = await res.json();
+  return datos.length > 0;
+}
+
+async function entrar(){
   let c = document.getElementById('codigo').value;
-  if(!c.startsWith('MAG-')){
+  let ok = await validarCodigo(c, 'MAGISTRAL');
+  if(!ok){
     document.getElementById('error').innerText = 'Código inválido o vencido. Pide uno nuevo.';
     return;
   }
@@ -18,14 +31,16 @@ function entrar(){
     }
   }, 1000);
 }
-function buscar(){
-  // Por ahora solo tenemos Nómina Clara, aquí filtras después
-}
-function descargar(){
+
+function buscar(){}
+
+async function descargar(){
   let c = document.getElementById('codigoApp').value;
-  if(!c.startsWith('NC-')){
-    document.getElementById('msgDescarga').innerText = 'Código de app inválido.';
+  let ok = await validarCodigo(c, 'APP');
+  if(!ok){
+    document.getElementById('msgDescarga').innerText = 'Código de app inválido o ya usado.';
     return;
   }
-  document.getElementById('msgDescarga').innerText = 'Descarga lista. APK Nómina Clara v1.0';
+  document.getElementById('msgDescarga').innerText = 'Código válido. Descargando Nómina Clara...';
+  window.location.href = "https://github.com/JoseAngel9491/nomina-clara/releases/download/v1.0/app-debug.apk";
 }
